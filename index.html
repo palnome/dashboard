@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Dashboard</title>
+<style>
+body { font: 18px/1.5 -apple-system, sans-serif; background: #0d0d0f; color: #eee; max-width: 32em; margin: 15vh auto; padding: 0 24px; }
+a { display: inline-block; margin-top: 1em; padding: .7em 1.2em; border-radius: 12px; background: #a90f0f; color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Dashboard</h1>
+<p id="text">Dashboard is a private iPad app for one household. This page only sends the sign-in back to the app on the iPad. It stores nothing.</p>
+<a id="open" hidden>Open Dashboard</a>
+<script>
+// Passes on only what a sign-in answers with, and only to the app.
+const answer = new URLSearchParams(location.search);
+const passed = new URLSearchParams();
+for (const name of ["code", "state", "error", "error_description"]) {
+  if (answer.has(name)) passed.set(name, answer.get(name));
+}
+if (passed.has("state")) {
+  const address = "nomeart-dashboard://volvo?" + passed;
+  // The code should not be left in the address.
+  history.replaceState(null, "", location.pathname);
+  const button = document.getElementById("open");
+  button.href = address;
+  button.hidden = false;
+  location.replace(address);
+}
+</script>
+</body>
+</html>
